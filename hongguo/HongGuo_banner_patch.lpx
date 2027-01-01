@@ -1,0 +1,19 @@
+#!name = 红果播放页广告补丁
+#!desc = 补拦穿山甲/GroMore 广告接口与素材域，针对播放页横幅广告
+#!author = Muse
+#!tag = 去广告
+#!system = ios
+
+[Rule]
+DOMAIN-KEYWORD,pangolin-sdk,REJECT
+DOMAIN-KEYWORD,gromore,REJECT
+DOMAIN-KEYWORD,ad-union-sdk,REJECT
+DOMAIN-KEYWORD,ads3-normal,REJECT
+DOMAIN-KEYWORD,ads5-normal,REJECT
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
+DOMAIN-KEYWORD,reading-ad,REJECT
+DOMAIN-KEYWORD,qznovelvod-ad,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN,ad.toutiao.com,REJECT

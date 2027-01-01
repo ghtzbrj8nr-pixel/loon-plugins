@@ -1,0 +1,11 @@
+#!name=微博精简-我的页
+#!desc=微博「我」页只保留头像区、首排4个图标、我的经常访问和更多功能入口，其余模块全部移除
+#!author=Muse
+#!tag=精简
+#!system=ios
+
+[Rewrite]
+response if ${url} ~= /^https:\/\/api\.weibo\.cn\/2\/profile\/me/i then response.json.jq("if (.items|type)==\"array\" then .items |= map(select(.itemId==\"profileme_mine\" or .itemId==\"100505_-_top8\" or .itemId==\"100505_-_manage\" or .itemId==\"100505_-_manage2\" or ((.header.title? // \"\")|tostring|contains(\"经常访问\")))) | .items |= map(if .itemId==\"100505_-_top8\" and (.items|type)==\"array\" then .items |= .[0:4] else . end) | del(.vipHeaderBgImage) else . end")
+
+[MitM]
+hostname = api.weibo.cn

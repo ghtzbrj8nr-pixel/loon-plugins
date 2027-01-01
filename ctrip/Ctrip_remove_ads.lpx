@@ -1,0 +1,33 @@
+#!name = 携程去广告
+#!desc = 移除携程旅行开屏广告、首页弹窗和信息流广告，拦截广告埋点与日志上报。预订、支付、订单等功能不受影响。需要开启 MitM 并信任 Loon 证书。
+#!author = Muse
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(978)
+#!date = 2026-12-26
+#!tag = 去广告,携程
+
+[Argument]
+splash = switch,true,type=boolean,tag=开屏广告,desc=移除开屏广告位
+popup = switch,true,type=boolean,tag=首页弹窗,desc=移除首页弹窗广告位
+feed = switch,true,type=boolean,tag=信息流广告,desc=移除信息流与横幅广告位
+
+[Rule]
+# 广告曝光与埋点上报
+DOMAIN,ma-adx.ctrip.com,REJECT
+# 行为日志上报
+DOMAIN,ubtlog.ctrip.com,REJECT
+# 如果去广告不生效，可能是携程走 TCP 网关绕过了 HTTPS 解密。
+# 取消下面两行注释可强制回退到 HTTPS，但可能影响连接速度，默认关闭。
+# DOMAIN,tcpgateway-ali2.ctrip.com,REJECT
+# DOMAIN,tcpgateway-sgp.trip.com,REJECT
+
+[Rewrite]
+# tripAds 是携程统一广告位接口：impType 5=开屏，2=弹窗，1=信息流。
+# 三条分别按开关过滤对应类型，全部开启时等效于清空这三类广告，
+# 其他广告位类型和接口字段原样保留。
+response if ${splash} == true && ${url} ~= /^https:\/\/m\.ctrip\.com\/restapi\/soa2\/[^\/]+\/(json|scjson)\/tripAds/ then response.json.jq(".seats[]? |= if (.ads | type) == \"array\" then .ads |= map(select((.impType | tonumber? // -1) != 5)) else . end")
+response if ${popup} == true && ${url} ~= /^https:\/\/m\.ctrip\.com\/restapi\/soa2\/[^\/]+\/(json|scjson)\/tripAds/ then response.json.jq(".seats[]? |= if (.ads | type) == \"array\" then .ads |= map(select((.impType | tonumber? // -1) != 2)) else . end")
+response if ${feed} == true && ${url} ~= /^https:\/\/m\.ctrip\.com\/restapi\/soa2\/[^\/]+\/(json|scjson)\/tripAds/ then response.json.jq(".seats[]? |= if (.ads | type) == \"array\" then .ads |= map(select((.impType | tonumber? // -1) != 1)) else . end")
+
+[Mitm]
+hostname = m.ctrip.com

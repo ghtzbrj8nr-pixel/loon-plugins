@@ -1,0 +1,13 @@
+#!name = 微博推荐弹窗补丁
+#!desc = 拦截微博「你可能感兴趣的优质博主」推荐弹窗接口 profile/recommend_popusers。配合「微博去广告」插件使用。
+#!author = Muse
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(978)
+#!date = 2026-12-26
+#!tag = 去广告,微博,补丁
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/api\.weibo\.cn\/2\/profile\/recommend_popusers/i then reject(404)
+
+[Mitm]
+hostname = api.weibo.cn
