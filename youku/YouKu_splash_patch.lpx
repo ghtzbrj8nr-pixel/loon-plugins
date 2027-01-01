@@ -14,8 +14,8 @@ DOMAIN,huodong.pl.youku.com,REJECT
 DOMAIN,rhdc-acs.youku.com,REJECT
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/acs\.youku\.com\/gw\/mtop\.youku\.huluwa\.dispatcher\.youthmode/i then reject_dict()
-request if ${url} ~= /^https:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config/i then reject_dict()
+request if ${url} ~= /^https:\/\/acs\.youku\.com\/gw\/mtop\.youku\.huluwa\.dispatcher\.youthmode/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config/i then reject_dict(200)
 
 [MitM]
 hostname=acs.youku.com, push.m.youku.com
