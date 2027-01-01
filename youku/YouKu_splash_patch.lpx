@@ -1,10 +1,14 @@
 #!name = 优酷开屏补丁
-#!desc = 补拦截优酷新开屏下发域名 apiv4-iyes.youku.com 和活动运营弹窗域名 activity.youku.com。配合「优酷视频去广告」插件使用。
+#!desc = 补拦截优酷开屏下发、活动运营和免费领VIP弹窗域名。配合「优酷视频去广告」插件使用。
 #!author = Muse
 #!system = iOS,iPadOS
-#!date = 2026-12-26
+#!date = 2027-01-01
 #!tag = 去广告,优酷,补丁
 
 [Rule]
 DOMAIN,apiv4-iyes.youku.com,REJECT
 DOMAIN,activity.youku.com,REJECT
+DOMAIN,actives.youku.com,REJECT
+DOMAIN,huodong.vip.youku.com,REJECT
+DOMAIN,huodong.pl.youku.com,REJECT
+DOMAIN,rhdc-acs.youku.com,REJECT
