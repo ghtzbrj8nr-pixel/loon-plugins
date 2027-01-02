@@ -1,0 +1,25 @@
+#!name = 微信小程序公众号去广告
+#!desc = 拦截微信小程序插屏/Banner广告与公众号文章广告的腾讯广告域名
+#!author = Muse
+#!tag = 去广告, 微信
+
+[Rule]
+DOMAIN-SUFFIX, gdt.qq.com, REJECT
+DOMAIN-SUFFIX, gdtimg.com, REJECT
+DOMAIN-SUFFIX, ugdtimg.com, REJECT
+DOMAIN, adsmind.gdtimg.com, REJECT
+DOMAIN, mi.gdt.qq.com, REJECT
+DOMAIN, v.gdt.qq.com, REJECT
+DOMAIN, qzs.qq.com, REJECT
+DOMAIN-SUFFIX, e.qq.com, REJECT
+DOMAIN, ad.wxs.qq.com, REJECT
+DOMAIN, wxa.wxs.qq.com, REJECT
+DOMAIN-SUFFIX, pangolin-sdk-toutiao.com, REJECT
+DOMAIN-SUFFIX, pglstatp-toutiao.com, REJECT
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/(?:getappmsgad|appmsgad|ad).*$/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[^\/]*\.wx\.qq\.com\/.*(?:ad|banner|interstitial).*$/i then reject(200)
+
+[MitM]
+hostname = mp.weixin.qq.com
